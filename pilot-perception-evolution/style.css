@@ -1,0 +1,452 @@
+/* ── 팔레트 ─────────────────────────────────────────
+   파스텔로 너무 빠져서 위계가 죽었길래 채도를 끌어올렸다.
+   배경·테두리는 여전히 옅게 두되, 강조색은 확실히 때린다. */
+:root {
+  --violet:        #6C5CE7;
+  --violet-deep:   #5344CE;
+  --violet-soft:   #EFECFF;
+  --violet-line:   #C9C0F7;
+
+  --teal:          #2FA98C;
+  --teal-soft:     #E4F5F0;
+  --teal-line:     #A5DCCC;
+
+  --rose:          #E4685C;
+  --rose-soft:     #FDECEA;
+  --rose-deep:     #C0453A;
+
+  --ink:           #1C1934;
+  --ink-mid:       #565173;
+  --ink-soft:      #8B86A8;
+
+  --surface:       #FFFFFF;
+  --canvas:        #FAF9FE;
+  --line:          #E4E0F0;
+  --fill:          #F3F1FA;
+
+  --radius:        14px;
+  --radius-sm:     10px;
+  --maxw:          760px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+               'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── 상단 ─────────────────────────────────────────── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  background: var(--surface);
+}
+.topbar-title { font-size: 13px; font-weight: 700; letter-spacing: -0.01em; }
+.topbar-id    { font-size: 13px; color: var(--ink-soft); }
+
+.progress { height: 3px; background: var(--line); }
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--violet);
+  transition: width .35s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── 무대 ─────────────────────────────────────────── */
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 56px 24px 120px;
+}
+
+/* 대화가 붙는 화면은 2단.
+   왼쪽에서 답하고 오른쪽에서 대화를 계속 본다.
+   히스토리가 아래로 자라면서 설문을 밀어내는 문제를 없애기 위한 구조다. */
+main.split {
+  max-width: 1280px;
+  padding: 28px 28px 96px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.pane-chat {
+  position: sticky;
+  top: 24px;
+  height: calc(100vh - 150px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: 0 2px 18px rgba(28,25,52,.05);
+}
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-mid);
+  background: var(--fill);
+}
+.chat-head .live {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+.chat-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 18px;
+  scroll-behavior: smooth;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--violet);
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+h1 {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+  margin: 0 0 16px;
+}
+.lead {
+  font-size: 15px;
+  color: var(--ink-mid);
+  margin: 0 0 32px;
+}
+.lead strong { color: var(--ink); font-weight: 700; }
+
+.section-label {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 32px 0 6px;
+}
+.section-hint {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* ── 속성 그리드 ───────────────────────────────────── */
+.attr-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.attr-grid.static .attr { cursor: default; }
+
+.attr {
+  padding: 16px 8px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s, transform .1s;
+}
+.attr:hover { border-color: var(--violet-line); background: var(--violet-soft); }
+.attr:active { transform: scale(.98); }
+.attr[aria-pressed="true"] {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(108,92,231,.28);
+}
+.attr-grid.static .attr {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: #fff;
+}
+
+/* ── 속성 정의표 ───────────────────────────────────── */
+.defs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 28px;
+}
+.def {
+  display: flex;
+  gap: 14px;
+  padding: 12px 16px;
+  background: var(--fill);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+.def dt { font-weight: 700; min-width: 62px; }
+.def dd { margin: 0; color: var(--ink-mid); }
+
+/* ── 이전 턴 불러오기 ──────────────────────────────── */
+.prefill { margin: 14px 0 12px; }
+.btn-inline {
+  padding: 9px 18px;
+  border: 1.5px solid var(--violet);
+  border-radius: 999px;
+  background: var(--violet-soft);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--violet-deep);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.btn-inline:hover { background: var(--violet); color: #fff; }
+
+/* ── 대화 ─────────────────────────────────────────── */
+.msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.msg:last-child { margin-bottom: 0; }
+.msg.user { justify-content: flex-start; }
+.msg.bot  { justify-content: flex-end; }
+
+.avatar {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.avatar.user { background: var(--violet); color: #fff; }
+.avatar.bot  { background: var(--teal);   color: #fff; }
+
+.bubble {
+  max-width: 76%;
+  padding: 12px 16px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.msg.user .bubble {
+  background: var(--violet);
+  color: #fff;
+  border-radius: 4px 16px 16px 16px;
+}
+.msg.bot .bubble {
+  background: var(--teal-soft);
+  color: var(--ink);
+  border: 1px solid var(--teal-line);
+  border-radius: 16px 4px 16px 16px;
+}
+
+/* 이번 턴에 새로 도착한 발화 */
+.msg.focus .bubble { animation: pop .45s cubic-bezier(.2,.9,.3,1.2); }
+.msg.user.focus .bubble { box-shadow: 0 0 0 4px rgba(108,92,231,.22); }
+.msg.bot.focus  .bubble { box-shadow: 0 0 0 4px rgba(47,169,140,.22); }
+@keyframes pop {
+  from { opacity: 0; transform: translateY(10px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+.bubble img {
+  display: block;
+  max-width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+.img-missing {
+  margin-top: 10px;
+  padding: 26px 16px;
+  border: 1.5px dashed rgba(255,255,255,.55);
+  border-radius: 10px;
+  text-align: center;
+  font-size: 12.5px;
+  color: rgba(255,255,255,.85);
+}
+
+/* 왼쪽 설문 패널에서 이번 턴 발화를 되짚어주는 인용구 */
+.quote {
+  border-left: 3px solid var(--violet);
+  background: var(--violet-soft);
+  border-radius: 0 10px 10px 0;
+  padding: 12px 16px;
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.quote.bot {
+  border-left-color: var(--teal);
+  background: var(--teal-soft);
+}
+.quote-who {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--violet-deep);
+  margin-bottom: 4px;
+}
+.quote.bot .quote-who { color: #1F7D67; }
+.quote-photo {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--violet-deep);
+}
+
+/* ── 라디오형 선택지 ───────────────────────────────── */
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 20px;
+  margin-bottom: 10px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.choice:hover { border-color: var(--violet-line); }
+.choice[aria-pressed="true"] { background: var(--violet-soft); border-color: var(--violet); }
+.dot {
+  width: 18px; height: 18px;
+  border: 2px solid var(--ink-soft);
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: border-color .15s, border-width .15s;
+}
+.choice[aria-pressed="true"] .dot { border-color: var(--violet); border-width: 5px; }
+
+/* ── 버튼 ─────────────────────────────────────────── */
+.actions { display: flex; justify-content: center; margin-top: 40px; }
+.btn {
+  padding: 15px 46px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--violet);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(108,92,231,.3);
+  transition: background .15s, box-shadow .15s;
+}
+.btn:hover:not(:disabled) { background: var(--violet-deep); }
+.btn:disabled {
+  background: var(--line);
+  color: var(--ink-soft);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.btn.ghost {
+  background: var(--surface);
+  color: var(--ink-mid);
+  border: 1.5px solid var(--line);
+  box-shadow: none;
+}
+.btn.ghost:hover { background: var(--fill); }
+
+.note {
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* ── 하단 이동 바 ─────────────────────────────────── */
+/* 화면 양옆이 아니라 아래에 둔다. 2단 레이아웃에서 좌우 화살표는 본문을 덮는다. */
+.pagebar {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px rgba(28,25,52,.1);
+  z-index: 20;
+}
+.nav {
+  width: 34px; height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s, color .15s, opacity .15s;
+}
+.nav:hover:not(:disabled) { background: var(--violet); color: #fff; }
+.nav:disabled { opacity: .25; cursor: not-allowed; }
+.pagenum {
+  min-width: 62px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 안내 카드 ─────────────────────────────────────── */
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 22px 24px;
+  margin-bottom: 14px;
+}
+.card h3 { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
+.card p  { margin: 0; font-size: 14px; color: var(--ink-mid); }
+
+/* 좁은 화면에서는 대화를 위로 올리고 설문을 아래에 쌓는다 */
+@media (max-width: 900px) {
+  main.split {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px 18px 96px;
+  }
+  .pane-chat { position: static; height: 44vh; order: -1; }
+}
+@media (max-width: 640px) {
+  main { padding: 36px 18px 110px; }
+  h1 { font-size: 26px; }
+  .attr-grid { grid-template-columns: repeat(2, 1fr); }
+  .defs { grid-template-columns: 1fr; }
+  .bubble { max-width: 84%; }
+}

@@ -1,0 +1,24 @@
+# 비밀 — API 키
+.env
+.env.*
+!.env.example
+
+# 의존성 / 빌드
+node_modules/
+dist/
+build/
+
+# OS / 에디터
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# 로그 / 임시
+*.log
+tmp/
+scratchpad/
+
+# 참가자 응답 (혹시 내려받은 것)
+*-response*.json
+participant-data/
